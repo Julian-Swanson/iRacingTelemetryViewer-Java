@@ -6,6 +6,7 @@ import Main.MainSource;
 import javax.swing.Timer;
 import java.awt.*;
 
+import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
 import telemetryParser.Lap;
 
@@ -24,7 +25,8 @@ public class LineGraph extends AnalysisGraphPanel {
         xPadding = 20;
         yPadding = 20;
 
-        new Timer(50, this).start();;
+        new Timer(50, this).start();
+        ;
 
     }
 
@@ -68,16 +70,6 @@ public class LineGraph extends AnalysisGraphPanel {
 
         for (Lap lap : laps) {
 
-            System.out
-                    .println(((Float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapStartFrame(), variable)));
-
-            ArrayList<Object> rawXCoordOneList = new ArrayList<>();
-            ArrayList<Object> rawXCoordTwoList = new ArrayList<>();
-            ArrayList<Object> rawYCoordOneList = new ArrayList<>();
-            ArrayList<Object> rawYCoordTwoList = new ArrayList<>();
-
-            g2D.setColor(lap.getColor());
-
             for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame(); i++) {
 
                 rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
@@ -104,11 +96,6 @@ public class LineGraph extends AnalysisGraphPanel {
                 sizeYcoord = maxYcoord - minYcoord;
                 sizeXcoord = maxXcoord - minXcoord;
 
-                rawXCoordOneList.add(rawXCoordOne);
-                rawXCoordTwoList.add(rawXCoordTwo);
-                rawYCoordOneList.add(rawYCoordOne);
-                rawYCoordTwoList.add(rawYCoordTwo);
-
                 double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) * mainWidth;
                 double framePointTwo = ((double) rawXCoordTwo / (double) sizeXcoord) * mainWidth;
 
@@ -117,9 +104,12 @@ public class LineGraph extends AnalysisGraphPanel {
                 double valuePointTwo = mainHeight
                         - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
 
+                g2D.setColor(lap.getColor());
+
                 g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo, (int) valuePointTwo);
 
             }
+
         }
     }
 
@@ -152,7 +142,8 @@ public class LineGraph extends AnalysisGraphPanel {
         int i = (int) Math.round((minYcoord / sizeYcoord) * splitsAmountY);
 
         while (i < splitsAmountY) {
-            g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
+            g2D.drawString(
+                    String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
                     0, (int) Math.round(splitOffsetY * i));
             i++;
         }
@@ -162,14 +153,50 @@ public class LineGraph extends AnalysisGraphPanel {
     private void pointer() {
 
         Point p = MouseInfo.getPointerInfo().getLocation();
+        Point screenLocation = mainPanel.getLocationOnScreen();
 
-        g2D.translate(-mainPanel.getX(), -mainPanel.getY());
+        double scrX = screenLocation.getX();
+        double scrY = screenLocation.getY();
 
-        if ((p.x > mainPanel.getX() && p.x < mainPanel.getWidth() + xPadding) && (p.y > mainPanel.getY() && p.y < mainPanel.getHeight())) {
+        double cx = p.x - scrX;
+        double cy = p.y - scrY;
+
+        double distance = sizeXcoord*(cx / mainPanelWidth);
+
+        ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
+        if ((cx > 0 && cx < mainPanel.getWidth())
+                && (cy > mainPanel.getY() && cy < mainPanel.getHeight())) {
             g2D.setColor(Color.BLACK);
-            g2D.drawLine(p.x, mainPanel.getY(), p.x, mainPanel.getHeight());
+            g2D.drawLine((int) cx, mainPanel.getY(), (int) cx, mainPanel.getHeight());
+            int i = 0;
+            g2D.drawString(String.format("Distance: %.2fm", distance), (int) cx, (int) (cy + 45));
+            for (Lap lap : laps) {                
+                g2D.drawString(
+                    String.format("%s %s: %.2f", lap.getLapTime(), variable.getName(), 3.6*findY(distance, lap)//, variable.getUnit()
+                ), (int) cx, (int) cy - 45 * i);
+                i++;
+            }
         }
+    }
+
+    public double findY(double distance, Lap lap) {
+
+        IBTInterface ibtLapVar = lap.getIbtInterface();
+        IBTVariable lapDistVar = ibtLapVar.getIBTVariablesHashMap().get("LapDist");
+
+        for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame(); i++) {
+            double frameDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar);
+            double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(i+1, lapDistVar);
+
+            if (frameDistance <= distance && distance < frameDistanceTwo) {
+                return ((float)ibtLapVar.getVariableValueAtFrame(i, variable) + (float) ibtLapVar.getVariableValueAtFrame(i, variable))/2;
+            }
+
+        }
+
+        return 0;
 
     }
 
 }
+
