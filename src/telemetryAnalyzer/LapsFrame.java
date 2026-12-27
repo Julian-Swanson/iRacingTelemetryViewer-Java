@@ -33,6 +33,14 @@ public class LapsFrame extends JFrame {
                         file = MainSource.ibtContainer.getIBTFile(fileNumber);
                         for (int j = 0; j < MainSource.ibtContainer.getIBTInterface(file).getLaps().size(); j++) {
                             Lap currentLapSelected = MainSource.ibtContainer.getIBTInterface(file).getLaps().get(j);
+
+                            boolean selected;
+                            if (MainSource.lapsContainer.getLaps().contains(currentLapSelected)) {
+                                selected = true;
+                            } else {
+                                selected = false;
+                            }
+            
                             mainPanel.add(
                                     new JCheckBox(String.format(
                                             "Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s",
@@ -41,6 +49,8 @@ public class LapsFrame extends JFrame {
                                             currentLapSelected.getLapStartFrame(),
                                             currentLapSelected.getLapEndFrame())) {
                                         {
+                                            setSelected(selected);
+
                                             addActionListener(e -> {
 
                                                 if (isSelected()) {
@@ -53,7 +63,8 @@ public class LapsFrame extends JFrame {
                                                 }
                                             });
                                         }
-                                    });
+                                    }
+                                );
                         }
                     });
                 }

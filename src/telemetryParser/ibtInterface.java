@@ -253,35 +253,31 @@ public class IBTInterface {
 
     public void createLapTimesStrings() {
 
-        addLapToLapString(0, true);
-
         IBTVariable lapVar = ibtVariableHashMap.get("Lap");
         IBTVariable offTrackVar = ibtVariableHashMap.get("PlayerIncidents");
         int count = (int) getVariableValueAtFrame(1, lapVar);
         int incidentCount = (int) (getVariableValueAtFrame(1, offTrackVar));
-        int arrayCount = 0;
         boolean valid = true;
+        int currentLapStartFrame = 0;
 
-        for (int i = 0; i <= numFrames; i++) {
-
-            if (i + 1 == numFrames) {
-                lapsArray.get(arrayCount).setLapEndFrame(i);
-                break;
-            }
-
-            int currentLap = (int) getVariableValueAtFrame(i, lapVar);
-
+        for (int i = 0; i < numFrames; i++) {
+            
             if (incidentCount < (int) getVariableValueAtFrame(i, offTrackVar)) {
                 ++incidentCount;
                 valid = false;
             }
 
+            if (i+1 == numFrames) {
+                addLapToLapString(currentLapStartFrame, i-1, valid);
+            }
+
+            int currentLap = (int) getVariableValueAtFrame(i, lapVar);
+
             if (count < currentLap) {
+                addLapToLapString(currentLapStartFrame, i-1, valid);
+                currentLapStartFrame = i;
                 count = currentLap;
-                addLapToLapString(i, valid);
-                lapsArray.get(arrayCount).setLapEndFrame(i-1);
                 valid = true;
-                ++arrayCount;
             }
 
         }
@@ -290,18 +286,18 @@ public class IBTInterface {
 
     }
 
-    private void addLapToLapString(int frame, boolean valid) {
+    private void addLapToLapString(int startFrame, int endFrame, boolean valid) {
 
-        lapsArray.add(new Lap(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("LapCurrentLapTime")), valid,
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("TrackTemp")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("AirTemp")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("RelativeHumidity")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("FuelLevel")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("WindVel")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("WindDir")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("Precipitation")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("TrackWetness")), frame, this));
+        lapsArray.add(new Lap(getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("Lap")),
+                getVariableValueAtFrame(endFrame, ibtVariableHashMap.get("LapCurrentLapTime")), valid,
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("TrackTemp")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("AirTemp")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("RelativeHumidity")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("FuelLevel")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("WindVel")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("WindDir")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("Precipitation")),
+                getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("TrackWetness")), startFrame, endFrame, this));
 
     }
 

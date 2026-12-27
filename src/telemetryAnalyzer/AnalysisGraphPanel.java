@@ -139,4 +139,5 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         repaint();
 
     }
+
 }

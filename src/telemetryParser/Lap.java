@@ -1,7 +1,6 @@
 package telemetryParser;
 
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Lap {
@@ -28,8 +27,9 @@ public class Lap {
     private int lapStartFrame;
     private int lapEndFrame;
     private IBTInterface ibtInterface;
-    private HashMap<String, XYArrayList> xyVariableHashMap;
     private Color lapColor = Color.BLACK;
+    private HashMap<Integer, Double> distanceHashMap;
+
 
     public Lap(Object lapNum,
             Object lapTime,
@@ -42,7 +42,7 @@ public class Lap {
             Object windDir,
             Object precipitation,
             Object trackWetness,
-            Object lapStartFrame, IBTInterface ibtInterface) {
+            Object lapStartFrame, Object lapEndFrame, IBTInterface ibtInterface) {
 
             this.lapNum = lapNum;
             this.lapTime = lapTime;
@@ -56,9 +56,13 @@ public class Lap {
             this.precipitation = precipitation;
             this.trackWetness = trackWetness;
             this.lapStartFrame = (int) lapStartFrame;
+            this.lapEndFrame = (int) lapEndFrame;
             this.ibtInterface = ibtInterface;
+    
+            distanceHashMap = new HashMap<>();
 
-            xyVariableHashMap = new HashMap<>();
+            createAllDistanceFrames(); 
+
 
     }
 
@@ -94,18 +98,6 @@ public class Lap {
         return ibtInterface;
     }
 
-    public void addLapXY(IBTVariable variableX, IBTVariable variableY, XYArrayList xyArrayList) {
-       
-        String name = (variableX.getName() + variableY.getName());
-
-        xyVariableHashMap.put(name, xyArrayList);
-        
-    }
-
-    public HashMap<String, XYArrayList> getXyVariableHashMap() {
-        return xyVariableHashMap;
-    }
-
     public Color getColor() {
 
         return lapColor;
@@ -118,14 +110,13 @@ public class Lap {
 
     }
 
-    public void setXYArrayLists(ArrayList<Object> rawXCoordOneList, ArrayList<Object> rawXCoordTwoList,
-            ArrayList<Object> rawYCoordOneList, ArrayList<Object> rawYCoordTwoList) {
-/*
-                this.rawXCoordOneList = rawXCoordOneList;
-                this.rawXCoordTwoList = rawXCoordTwoList;
-                this.rawYCoordOneList = rawYCoordOneList;
-                this.rawYCoordTwoList = rawYCoordTwoList;
- */
-            }
+    private void createAllDistanceFrames() {
+
+        for (int i = lapStartFrame; i <= lapEndFrame; i++) {
+
+        }
+
+    }
+
 
 }
