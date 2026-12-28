@@ -14,24 +14,24 @@ import telemetryParser.Lap;
 
 public class LineGraph extends AnalysisGraphPanel {
 
-    private IBTVariable variable;
-    private double sizeYcoord;
-    private double sizeXcoord;
-    private double maxYcoord;
-    private double minYcoord;
-    private double maxXcoord;
-    private double minXcoord;
-    private int pointerFrame;
+    protected IBTVariable variable;
+    protected double sizeYcoord;
+    protected double sizeXcoord;
+    protected double maxYcoord;
+    protected double minYcoord;
+    protected double maxXcoord;
+    protected double minXcoord;
+    protected int pointerFrame;
 
-    private Point p;
-    private Point screenLocation;
-    private double scrX;
-    private double scrY;
-    private double cx;
-    private double cy;
+    protected Point p;
+    protected Point screenLocation;
+    protected double scrX;
+    protected double scrY;
+    protected double cx;
+    protected double cy;
 
-    private boolean controlPressed = false;
-    private boolean shiftPressed = false;
+    protected boolean controlPressed = false;
+    protected boolean shiftPressed = false;
 
     LineGraph(IBTVariable variable) {
 
@@ -84,7 +84,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    private void configureMainPanel() {
+    protected void configureMainPanel() {
 
         g2D.setColor(Color.BLACK);
 
@@ -106,6 +106,7 @@ public class LineGraph extends AnalysisGraphPanel {
             for (int i = lap.getLapZoomedStartFrame(); i < lap.getLapZoomedEndFrame(); i++) {
 
                 rawXCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar));
+                rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
 
                 if (rawXCoordOne > maxXcoord) {
                     maxXcoord = rawXCoordOne;
@@ -115,8 +116,17 @@ public class LineGraph extends AnalysisGraphPanel {
                     minXcoord = rawXCoordOne;
                 }
 
-                sizeYcoord = maxYcoord - minYcoord;
                 sizeXcoord = maxXcoord - minXcoord;
+
+                if (rawYCoordOne > maxYcoord) {
+                    maxYcoord = rawYCoordOne;
+                }
+
+                if (minYcoord > rawYCoordOne) {
+                    minYcoord = rawYCoordOne;
+                }
+
+                sizeYcoord = maxYcoord - minYcoord;
 
             }
         }
@@ -135,25 +145,6 @@ public class LineGraph extends AnalysisGraphPanel {
                 rawYCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable));
                 rawXCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, lapDistVar));
 
-                if (rawYCoordTwo > maxYcoord) {
-                    maxYcoord = rawYCoordTwo;
-                }
-
-                if (minYcoord > rawYCoordTwo) {
-                    minYcoord = rawYCoordTwo;
-                }
-
-                if (rawXCoordTwo > maxXcoord) {
-                    maxXcoord = rawXCoordTwo;
-                }
-
-                if (rawXCoordTwo < minXcoord) {
-                    minXcoord = rawXCoordTwo;
-                }
-
-                sizeYcoord = maxYcoord - minYcoord;
-                sizeXcoord = maxXcoord - minXcoord;
-
                 double framePointOne = (rawXCoordOne - minXcoord) / sizeXcoord * mainWidth;
                 double framePointTwo = (rawXCoordTwo - minXcoord) / sizeXcoord * mainWidth;
 
@@ -171,7 +162,7 @@ public class LineGraph extends AnalysisGraphPanel {
         }
     }
 
-    private void addLabelsXAxis() {
+    protected void addLabelsXAxis() {
 
         double splitLabelsNum = ((minXcoord + sizeXcoord) / splitsAmountX);
 
@@ -185,11 +176,11 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    private void addLabelsYAxis() {
+    protected void addLabelsYAxis() {
 
         xPadding = 70;
 
-        double splitsLabelsNum = ((minYcoord + sizeYcoord) / splitsAmountY);
+        double splitsLabelsNum = ((sizeYcoord) / splitsAmountY);
 
         double multiplier = 1;
 
@@ -215,7 +206,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    private void pointer() {
+    protected void pointer() {
 
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
 
@@ -268,13 +259,13 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    private double getRelativeYPercent() {
+    protected double getRelativeYPercent() {
 
         return cy / mainPanelHeight;
 
     }
 
-    public double findYSort(double distance, Lap lap) {
+    protected double findYSort(double distance, Lap lap) {
 
         IBTInterface ibtLapVar = lap.getIbtInterface();
         IBTVariable lapDistVar = ibtLapVar.getIBTVariablesHashMap().get("LapDist");
@@ -291,8 +282,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
             if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
                 pointerFrame = mid;
-                return ((float) ibtLapVar.getVariableValueAtFrame(mid, variable)
-                        + (float) ibtLapVar.getVariableValueAtFrame(mid + 1, variable)) / 2;
+                return (float) ibtLapVar.getVariableValueAtFrame(mid, variable);
             } else if (frameDistanceOne < distance) {
                 left = mid + 1;
             } else {
@@ -305,19 +295,19 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    public double getFrame() {
+    protected double getFrame() {
 
         return pointerFrame;
 
     }
 
-    public double getRelativeXPercent() {
+    protected double getRelativeXPercent() {
 
         return cx / mainPanelWidth;
 
     }
 
-    private void zoomFunction(MouseWheelEvent e) {
+    protected void zoomFunction(MouseWheelEvent e) {
 
         int notches = e.getWheelRotation();
         int units = e.getUnitsToScroll();

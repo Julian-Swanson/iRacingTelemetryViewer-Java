@@ -136,4 +136,8 @@ public class Lap {
 
     }
 
+    public boolean isReferenceLap() {
+        return false;
+    }
+
 }
