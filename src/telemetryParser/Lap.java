@@ -1,7 +1,7 @@
 package telemetryParser;
 
 import java.awt.Color;
-import java.util.HashMap;
+
 
 public class Lap {
 
@@ -28,8 +28,6 @@ public class Lap {
     private int lapEndFrame;
     private IBTInterface ibtInterface;
     private Color lapColor = Color.BLACK;
-    private HashMap<Integer, Double> distanceHashMap;
-
 
     public Lap(Object lapNum,
             Object lapTime,
@@ -44,25 +42,20 @@ public class Lap {
             Object trackWetness,
             Object lapStartFrame, Object lapEndFrame, IBTInterface ibtInterface) {
 
-            this.lapNum = lapNum;
-            this.lapTime = lapTime;
-            this.lapValidity = lapValidity;
-            this.trackTemp = trackTemp;
-            this.airTemp = airTemp;
-            this.humidity = humidity;
-            this.fuel = fuel;
-            this.windVelocity = windVelocity;
-            this.windDir = windDir;
-            this.precipitation = precipitation;
-            this.trackWetness = trackWetness;
-            this.lapStartFrame = (int) lapStartFrame;
-            this.lapEndFrame = (int) lapEndFrame;
-            this.ibtInterface = ibtInterface;
-    
-            distanceHashMap = new HashMap<>();
-
-            createAllDistanceFrames(); 
-
+        this.lapNum = lapNum;
+        this.lapTime = lapTime;
+        this.lapValidity = lapValidity;
+        this.trackTemp = trackTemp;
+        this.airTemp = airTemp;
+        this.humidity = humidity;
+        this.fuel = fuel;
+        this.windVelocity = windVelocity;
+        this.windDir = windDir;
+        this.precipitation = precipitation;
+        this.trackWetness = trackWetness;
+        this.lapStartFrame = (int) lapStartFrame;
+        this.lapEndFrame = (int) lapEndFrame;
+        this.ibtInterface = ibtInterface;
 
     }
 
@@ -74,7 +67,7 @@ public class Lap {
         return lapNum;
     }
 
-	public Object getValid() {
+    public Object getValid() {
         return lapValidity;
     }
 
@@ -109,14 +102,5 @@ public class Lap {
         this.lapColor = lapColor;
 
     }
-
-    private void createAllDistanceFrames() {
-
-        for (int i = lapStartFrame; i <= lapEndFrame; i++) {
-
-        }
-
-    }
-
 
 }

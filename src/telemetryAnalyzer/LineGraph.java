@@ -26,7 +26,7 @@ public class LineGraph extends AnalysisGraphPanel {
         xPadding = 20;
         yPadding = 20;
 
-        new Timer(50, this).start();
+        new Timer(10, this).start();
 
     }
 
@@ -245,10 +245,32 @@ public class LineGraph extends AnalysisGraphPanel {
     }
 
     public double findYSort(double distance, Lap lap) {
-        
+
         IBTInterface ibtLapVar = lap.getIbtInterface();
         IBTVariable lapDistVar = ibtLapVar.getIBTVariablesHashMap().get("LapDist");
-        
+
+        int left = lap.getLapStartFrame();
+        int right = lap.getLapEndFrame();
+
+        while (left <= right) {
+            
+            int mid = (left + right)/2;
+
+            double frameDistanceOne = (float) lap.getIbtInterface().getVariableValueAtFrame(mid, lapDistVar);
+            double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(mid+1, lapDistVar);
+
+            if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
+                pointerFrame = left;
+                return ((float) ibtLapVar.getVariableValueAtFrame(left, variable)
+                        + (float) ibtLapVar.getVariableValueAtFrame(right, variable)) / 2;
+            } else if (frameDistanceOne < distance) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+
+        }
+/* 
         for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame(); i++) {
 
             double frameDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar);
@@ -261,7 +283,7 @@ public class LineGraph extends AnalysisGraphPanel {
             }
 
         }
-
+*/
         return 0;
 
     }
