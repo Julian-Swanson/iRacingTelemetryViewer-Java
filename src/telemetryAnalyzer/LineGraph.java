@@ -23,14 +23,12 @@ public class LineGraph extends AnalysisGraphPanel {
     private double minXcoord;
     private int pointerFrame;
 
-    private Point p;// = MouseInfo.getPointerInfo().getLocation();
-    private Point screenLocation;// = mainPanel.getLocationOnScreen();
-
-    private double scrX;// = screenLocation.getX();
-    private double scrY;// = screenLocation.getY();
-
-    private double cx;// = p.x - scrX;
-    private double cy;// = p.y - scrY;
+    private Point p;
+    private Point screenLocation;
+    private double scrX;
+    private double scrY;
+    private double cx;
+    private double cy;
 
     private boolean controlPressed = false;
     private boolean shiftPressed = false;
@@ -177,8 +175,8 @@ public class LineGraph extends AnalysisGraphPanel {
 
         double splitLabelsNum = ((minXcoord + sizeXcoord) / splitsAmountX);
 
-        g2D.drawString(String.format("%.2f %s", minXcoord , "m"),
-                    (int) Math.round(xPadding), mainPanelHeight + yPadding / 2);
+        g2D.drawString(String.format("%.2f %s", minXcoord, "m"),
+                (int) Math.round(xPadding), mainPanelHeight + yPadding / 2);
 
         for (int i = 1; i < splitsAmountX; i++) {
             g2D.drawString(String.format("%.2f %s", splitLabelsNum * i, "m"),
@@ -202,12 +200,17 @@ public class LineGraph extends AnalysisGraphPanel {
             variableUnit = "km/h";
         }
 
-        g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * 0, variableUnit),
-                    0, 10);
+        g2D.drawString(
+                String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * 0, variableUnit),
+                0, 10);
 
         for (int i = 1; i <= splitsAmountY; i++) {
-            g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
+
+            g2D.drawString(
+                    String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i,
+                            variableUnit),
                     0, (int) Math.round(splitOffsetY * i));
+
         }
 
     }
@@ -229,7 +232,6 @@ public class LineGraph extends AnalysisGraphPanel {
                 g2D.drawString(
                         String.format("%s %s: %.2f", lap.getLapTime(), variable.getName(),
                                 3.6 * findYSort(distance, lap)// ,
-                        // variable.getUnit()
                         ), (int) cx, (int) cy - 45 * i);
                 i++;
             }
@@ -256,8 +258,8 @@ public class LineGraph extends AnalysisGraphPanel {
                 for (Lap lap : laps) {
                     g2D.drawString(
                             String.format("%s %s: %.2f", lap.getLapTime(), variable.getName(),
-                                    3.6 * findYSort(distance, lap)// , variable.getUnit()
-                            ), (int) altx, (int) alty - 45 * i);
+                                    3.6 * findYSort(distance, lap)),
+                            (int) altx, (int) alty - 45 * i);
                     i++;
                 }
 

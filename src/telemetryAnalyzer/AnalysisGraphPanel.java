@@ -29,7 +29,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected int mainPanelHeight;
 
 
-    AnalysisGraphPanel(int padding, IBTVariable variable) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+    AnalysisGraphPanel(int padding, IBTVariable variable) {
         
         this.setSize(500, 500);
 
@@ -82,11 +82,6 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     protected void configureYAxisPanel() {
 
-        // Magnitude used should be the bigger of the bunch
-
-        // Pretty easy, just get magnitude of variable and divide it amonst how many
-        // splits there are
-;
         splitsAmountY = 10;
         splitOffsetY = mainPanelHeight / splitsAmountY;
 
