@@ -40,7 +40,7 @@ public class LapsFrame extends JFrame {
                             } else {
                                 selected = false;
                             }
-            
+
                             mainPanel.add(
                                     new JCheckBox(String.format(
                                             "Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s",
@@ -63,8 +63,7 @@ public class LapsFrame extends JFrame {
                                                 }
                                             });
                                         }
-                                    }
-                                );
+                                    });
                         }
                     });
                 }

@@ -28,6 +28,8 @@ public class Lap {
     private int lapEndFrame;
     private IBTInterface ibtInterface;
     private Color lapColor = Color.BLACK;
+    private int lapZoomedStartFrame;
+    private int lapZoomedEndFrame;
 
     public Lap(Object lapNum,
             Object lapTime,
@@ -55,6 +57,9 @@ public class Lap {
         this.trackWetness = trackWetness;
         this.lapStartFrame = (int) lapStartFrame;
         this.lapEndFrame = (int) lapEndFrame;
+        this.lapZoomedStartFrame = (int) lapStartFrame;
+        this.lapZoomedEndFrame = (int) lapEndFrame;
+
         this.ibtInterface = ibtInterface;
 
     }
@@ -81,6 +86,34 @@ public class Lap {
 
     public int getLapEndFrame() {
         return (int) lapEndFrame;
+    }
+
+    public int getLapZoomedStartFrame() {
+        return lapZoomedStartFrame;
+    }
+
+    public int getLapZoomedEndFrame() {
+        return lapZoomedEndFrame;
+    }
+
+    public void setLapZoomedStartFrame(int i) {
+
+        if (lapZoomedStartFrame + i >= lapStartFrame) {
+            lapZoomedStartFrame += i;        
+        } else {
+            lapZoomedStartFrame = lapStartFrame;
+        }
+
+    }
+
+    public void setLapZoomedEndFrame(int i) {
+        
+        if (lapZoomedEndFrame + i <= lapEndFrame) {
+            lapZoomedEndFrame += i;        
+        } else {
+            lapZoomedEndFrame = lapEndFrame;
+        }
+
     }
 
     public int getTotalFrames() {

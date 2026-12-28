@@ -1,6 +1,8 @@
 package telemetryAnalyzer;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 import telemetryParser.IBTContainer;
 import telemetryParser.IBTInterface;
 import Main.MainSource;
@@ -26,7 +28,7 @@ public class FileSelectorFrame extends JFrame {
             e.printStackTrace();
         }
 
-        //frame
+        // frame
 
         JFrame frame = new JFrame("Telemetry Analysis");
         frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -48,18 +50,42 @@ public class FileSelectorFrame extends JFrame {
         JLabel filesChosen = new JLabel("Files Chosen:");
         filesChosen.setHorizontalAlignment(SwingConstants.CENTER);
 
+        File telemetryFolder = new File(
+                System.getProperty("user.home"),
+                "Documents/iRacing/telemetry");
+
+        File telemetryFolderTwo = new File(System.getProperty("user.home"), "Documents/telemetry");
+
         JFileChooser fileChooser = new JFileChooser();
+
+        if (telemetryFolder.isDirectory()) {
+            fileChooser.setCurrentDirectory(telemetryFolder);
+        } else if (telemetryFolderTwo.isDirectory()) {
+            fileChooser.setCurrentDirectory(telemetryFolderTwo);
+        }
+
+        fileChooser.setAcceptAllFileFilterUsed(false);
+        FileNameExtensionFilter restrict = new FileNameExtensionFilter("only IBT", "ibt");
+
+        fileChooser.addChoosableFileFilter(restrict);
+
+        Action details = fileChooser.getActionMap().get("viewTypeDetails");
+
+        if (details != null) {
+            details.actionPerformed(null);
+        }
+
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
                 ibtInterfacesList.add(new telemetryParser.IBTInterface(result));
                 fileValidityText.setText("valid");
-                filesChosen.setText("<html><body style='width: 100%'> Files Chosen: " + MainSource.ibtContainer.getIBTFiles().toString());
+                filesChosen.setText("<html><body style='width: 100%'> Files Chosen: "
+                        + MainSource.ibtContainer.getIBTFiles().toString());
             } else {
                 fileValidityText.setText("invalid");
             }
         });
-                                                                                                                                                                                     
 
         fileChooserButtonPanel.add(fileInsertText);
         fileChooserPanel.add(fileChooser);
