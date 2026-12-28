@@ -290,9 +290,9 @@ public class LineGraph extends AnalysisGraphPanel {
             double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(mid + 1, lapDistVar);
 
             if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
-                pointerFrame = left;
-                return ((float) ibtLapVar.getVariableValueAtFrame(left, variable)
-                        + (float) ibtLapVar.getVariableValueAtFrame(right, variable)) / 2;
+                pointerFrame = mid;
+                return ((float) ibtLapVar.getVariableValueAtFrame(mid, variable)
+                        + (float) ibtLapVar.getVariableValueAtFrame(mid + 1, variable)) / 2;
             } else if (frameDistanceOne < distance) {
                 left = mid + 1;
             } else {
