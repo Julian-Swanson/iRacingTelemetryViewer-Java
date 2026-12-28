@@ -175,11 +175,14 @@ public class LineGraph extends AnalysisGraphPanel {
 
     private void addLabelsXAxis() {
 
-        double splitLabelsNum = sizeXcoord / splitsAmountX;
+        double splitLabelsNum = ((minXcoord + sizeXcoord) / splitsAmountX);
 
-        for (int i = 0; i < splitsAmountX; i++) {
+        g2D.drawString(String.format("%.2f %s", minXcoord , "m"),
+                    (int) Math.round(xPadding), mainPanelHeight + yPadding / 2);
+
+        for (int i = 1; i < splitsAmountX; i++) {
             g2D.drawString(String.format("%.2f %s", splitLabelsNum * i, "m"),
-                    (int) Math.round(xPadding + splitOffsetX * i), mainPanelHeight + yPadding / 2);
+                    (int) Math.round(xPadding + splitOffsetX * (i)), mainPanelHeight + yPadding / 2);
         }
 
     }
@@ -188,7 +191,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
         xPadding = 70;
 
-        double splitsLabelsNum = sizeYcoord / splitsAmountY;
+        double splitsLabelsNum = ((minYcoord + sizeYcoord) / splitsAmountY);
 
         double multiplier = 1;
 
@@ -199,13 +202,12 @@ public class LineGraph extends AnalysisGraphPanel {
             variableUnit = "km/h";
         }
 
-        int i = (int) Math.round((minYcoord / sizeYcoord) * splitsAmountY);
+        g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * 0, variableUnit),
+                    0, 10);
 
-        while (i < splitsAmountY) {
-            g2D.drawString(
-                    String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
+        for (int i = 1; i <= splitsAmountY; i++) {
+            g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
                     0, (int) Math.round(splitOffsetY * i));
-            i++;
         }
 
     }
@@ -217,7 +219,7 @@ public class LineGraph extends AnalysisGraphPanel {
         if ((cx > 0 && cx < mainPanel.getWidth())
                 && (cy > mainPanel.getY() && cy < mainPanel.getHeight())) {
 
-            double distance = sizeXcoord * (cx / mainPanelWidth);
+            double distance = minXcoord + (sizeXcoord * (cx / mainPanelWidth));
 
             g2D.setColor(Color.BLACK);
             g2D.drawLine((int) cx, mainPanel.getY(), (int) cx, mainPanel.getHeight());
@@ -242,7 +244,7 @@ public class LineGraph extends AnalysisGraphPanel {
             double altx = mainPanel.getWidth() * pointerPanel.getRelativeXPercent();
             double alty = mainPanel.getHeight() * pointerPanel.getRelativeYPercent();
 
-            double distance = sizeXcoord * (altx / mainPanelWidth);
+            double distance = minXcoord + (sizeXcoord * (altx / mainPanelWidth));
 
             if (distance > 0 && pointerPanel.getRelativeYPercent() < 1 && alty > 0) {
 
