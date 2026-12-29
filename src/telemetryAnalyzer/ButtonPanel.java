@@ -19,10 +19,18 @@ public class ButtonPanel extends JPanel {
         JButton selectVariables = new JButton("Select Variables");
         selectVariables.addActionListener(e -> selectVariablesButtonPressed());
 
+        JButton lapSettings = new JButton("Lap Settings");
+        lapSettings.addActionListener(e -> selectLapSettings());
+
         this.add(selectIBTFiles);
         this.add(selectLaps);
         this.add(selectVariables);
+        this.add(lapSettings);
 
+    }
+
+    private void selectLapSettings() {
+        new LapSettingsFrame();
     }
 
     private void selectLapsButtonPressed() {

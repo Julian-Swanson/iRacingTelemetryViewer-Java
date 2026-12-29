@@ -221,7 +221,7 @@ public class LineGraph extends AnalysisGraphPanel {
             g2D.drawString(String.format("Distance: %.2fm", distance), (int) cx, (int) (cy + 45));
             for (Lap lap : laps) {
                 g2D.drawString(
-                        String.format("%s %s: %.2f", lap.getLapTime(), variable.getName(),
+                        String.format("%s %s: %.2f", lap.getLapTimeString(), variable.getName(),
                                 3.6 * findYSort(distance, lap)// ,
                         ), (int) cx, (int) cy - 45 * i);
                 i++;
@@ -248,7 +248,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
                 for (Lap lap : laps) {
                     g2D.drawString(
-                            String.format("%s %s: %.2f", lap.getLapTime(), variable.getName(),
+                            String.format("%s %s: %.2f", lap.getLapTimeString(), variable.getName(),
                                     3.6 * findYSort(distance, lap)),
                             (int) altx, (int) alty - 45 * i);
                     i++;

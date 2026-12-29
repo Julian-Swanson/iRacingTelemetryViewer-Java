@@ -30,6 +30,7 @@ public class Lap {
     private Color lapColor = Color.BLACK;
     private int lapZoomedStartFrame;
     private int lapZoomedEndFrame;
+    private String lapTimeString;
 
     public Lap(Object lapNum,
             Object lapTime,
@@ -62,10 +63,23 @@ public class Lap {
 
         this.ibtInterface = ibtInterface;
 
+        double tempLapTime = (float) lapTime;
+
+        int lapTimeMinutes = (int) (tempLapTime/60);
+        double lapTimeSeconds = (double) (tempLapTime%60);
+
+        lapTimeString = String.format("%s:%.3f", lapTimeMinutes, lapTimeSeconds);
+
     }
 
     public Object getLapTime() {
         return lapTime;
+    }
+
+    public String getLapTimeString() {
+
+        return lapTimeString;
+
     }
 
     public Object getNum() {

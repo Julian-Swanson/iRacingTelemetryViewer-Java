@@ -47,30 +47,27 @@ public class LapsContainer {
 
     private void findCommonVariables() {
 
+        if (lapsArray.isEmpty()) {
+            return;
+        }
 
+        for (IBTVariable variable : lapsArray.get(0).getIbtInterface().getIbtVariablesArrayList()) {
+            
+            boolean common = true;
 
-        for (Lap lapPrimary : lapsArray) {
-            for (Lap lapSecondary : lapsArray) {
-                if (lapPrimary.getIbtInterface() != lapSecondary.getIbtInterface()) {
-                    for (IBTVariable variablePrimary : lapPrimary.getIbtInterface().getIbtVariablesArrayList()) {
-                        for (IBTVariable variableSecondary : lapSecondary.getIbtInterface().getIbtVariablesArrayList()) {
-                            if (variablePrimary == variableSecondary) {
-                                commonVariables.add(variablePrimary);
-                            } else {
-                                try {
-                                    commonVariables.remove(variablePrimary);
-                                } catch (Exception e) {
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    commonVariables = lapPrimary.getIbtInterface().getIbtVariablesArrayList();
+            for (Lap lap : lapsArray) {
+                if (!lap.getIbtInterface().getIBTVariablesHashMap().containsKey(variable.getName())) {
+                    common = false;
+                    break;
                 }
             }
 
-        }
+            if (common) {
+                commonVariables.add(variable);
+            }
 
+        }
+        
     }
 
 }
