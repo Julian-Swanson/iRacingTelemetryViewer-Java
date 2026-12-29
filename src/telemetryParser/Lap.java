@@ -6,7 +6,7 @@ import java.awt.Color;
 public class Lap {
 
     private Object lapNum;
-    private Object lapTime;
+    private double lapTime;
     private Object lapValidity;
     @SuppressWarnings("unused")
     private Object trackTemp;
@@ -33,7 +33,6 @@ public class Lap {
     private String lapTimeString;
 
     public Lap(Object lapNum,
-            Object lapTime,
             Object lapValidity,
             Object trackTemp,
             Object airTemp,
@@ -46,7 +45,6 @@ public class Lap {
             Object lapStartFrame, Object lapEndFrame, IBTInterface ibtInterface) {
 
         this.lapNum = lapNum;
-        this.lapTime = lapTime;
         this.lapValidity = lapValidity;
         this.trackTemp = trackTemp;
         this.airTemp = airTemp;
@@ -63,16 +61,16 @@ public class Lap {
 
         this.ibtInterface = ibtInterface;
 
-        double tempLapTime = (float) lapTime;
+        lapTime = (double) ((int) lapEndFrame - (int) lapStartFrame + 1)/60;
 
-        int lapTimeMinutes = (int) (tempLapTime/60);
-        double lapTimeSeconds = (double) (tempLapTime%60);
+        int lapTimeMinutes = (int) (lapTime/60);
+        double lapTimeSeconds = (double) (lapTime%60);
 
         lapTimeString = String.format("%s:%.3f", lapTimeMinutes, lapTimeSeconds);
 
     }
 
-    public Object getLapTime() {
+    public double getLapTime() {
         return lapTime;
     }
 

@@ -210,6 +210,12 @@ public class LineGraph extends AnalysisGraphPanel {
 
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
 
+        double multiplier = 1;
+
+        if (variable.getName().equals("Speed")) {
+            multiplier = 3.6;
+        } 
+
         if ((cx > 0 && cx < mainPanel.getWidth())
                 && (cy > mainPanel.getY() && cy < mainPanel.getHeight())) {
 
@@ -222,7 +228,7 @@ public class LineGraph extends AnalysisGraphPanel {
             for (Lap lap : laps) {
                 g2D.drawString(
                         String.format("%s %s: %.2f", lap.getLapTimeString(), variable.getName(),
-                                3.6 * findYSort(distance, lap)// ,
+                                multiplier * findYSort(distance, lap)// ,
                         ), (int) cx, (int) cy - 45 * i);
                 i++;
             }
@@ -249,7 +255,7 @@ public class LineGraph extends AnalysisGraphPanel {
                 for (Lap lap : laps) {
                     g2D.drawString(
                             String.format("%s %s: %.2f", lap.getLapTimeString(), variable.getName(),
-                                    3.6 * findYSort(distance, lap)),
+                                    multiplier * findYSort(distance, lap)),
                             (int) altx, (int) alty - 45 * i);
                     i++;
                 }

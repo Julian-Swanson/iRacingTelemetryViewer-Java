@@ -48,11 +48,11 @@ public class DeltaGraph extends LineGraph {
 
         for (Lap lap : laps) {
 
-            if (lap.isReferenceLap()) {
+            if (lap == MainSource.lapsContainer.getReferenceLap()) {
                 referenceLap = lap;
             } else if (referenceLap == null) {
-                if (maxLapTime < (float) lap.getLapTime()) {
-                    maxLapTime = (float) lap.getLapTime();
+                if (maxLapTime < lap.getLapTime()) {
+                    maxLapTime = lap.getLapTime();
                     referenceLap = lap;
                 }
             }

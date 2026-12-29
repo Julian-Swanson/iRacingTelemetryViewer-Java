@@ -289,7 +289,7 @@ public class IBTInterface {
     private void addLapToLapString(int startFrame, int endFrame, boolean valid) {
 
         lapsArray.add(new Lap(getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("Lap")),
-                getVariableValueAtFrame(endFrame, ibtVariableHashMap.get("LapCurrentLapTime")), valid,
+                valid,
                 getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("TrackTemp")),
                 getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("AirTemp")),
                 getVariableValueAtFrame(startFrame, ibtVariableHashMap.get("RelativeHumidity")),

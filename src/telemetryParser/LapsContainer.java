@@ -8,6 +8,7 @@ public class LapsContainer {
 
     private ArrayList<Lap> lapsArray;
     private ArrayList<IBTVariable> commonVariables;
+    private Lap referenceLap;
 
     public LapsContainer() {
         lapsArray = new ArrayList<>();
@@ -68,6 +69,14 @@ public class LapsContainer {
 
         }
         
+    }
+
+    public Lap getReferenceLap() {
+        return referenceLap;
+    }
+
+    public void setReferenceLap(Lap lap) {
+        referenceLap = lap;
     }
 
 }

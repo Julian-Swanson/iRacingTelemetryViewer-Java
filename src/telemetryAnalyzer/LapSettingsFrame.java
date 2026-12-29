@@ -15,44 +15,69 @@ import telemetryParser.Lap;
 
 public class LapSettingsFrame extends JFrame {
 
+    ArrayList<Lap> laps = new ArrayList<>();
+    JPanel mainPanel;
+
     public LapSettingsFrame() {
 
-        ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
+        laps = MainSource.lapsContainer.getLaps();
 
         this.setSize(700, 700);
         this.setTitle("Laps");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-        JPanel mainPanel = new JPanel();
+        mainPanel = new JPanel();
         mainPanel.setSize(700, 700);
         mainPanel.setLayout(new GridLayout(0, 1));
 
+        refreshPanel();
+
+    }
+
+    public void createButtons() {
+
         for (Lap lap : laps) {
 
-            System.out.println("got here");
-
-            JButton button = new JButton("Color");
+            JButton colorButton = new JButton(lap.getLapTimeString());
             JPanel colorPreview = new JPanel();
+            JButton referenceButton = new JButton("Set Reference Lap");
 
-            button.addActionListener(e -> {
+            colorButton.addActionListener(e -> {
                 Color chosenColor = JColorChooser.showDialog(mainPanel, "Choose a Color", colorPreview.getBackground());
 
                 lap.setColor(chosenColor);
 
-                if (chosenColor != null) {
-                    colorPreview.setBackground(lap.getColor());
-                }
-                
+                refreshPanel();
+
             });
 
             colorPreview.setBackground(lap.getColor());
 
-            mainPanel.add(button);
+            referenceButton.addActionListener(e -> {
+                MainSource.lapsContainer.setReferenceLap(lap);
+                refreshPanel();
+            });
+
+            referenceButton.setBackground(lap == MainSource.lapsContainer.getReferenceLap() ? lap.getColor() : Color.WHITE);
+
+            mainPanel.add(colorButton);
             mainPanel.add(colorPreview);
+            mainPanel.add(referenceButton);
         }
-        
+
         this.add(mainPanel);
         this.setVisible(true);
+
+    }
+
+    public void refreshPanel() {
+
+        mainPanel.removeAll();
+
+        createButtons();
+
+        mainPanel.revalidate();
+        mainPanel.repaint();
 
     }
 
