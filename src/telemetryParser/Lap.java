@@ -31,6 +31,8 @@ public class Lap {
     private int lapZoomedStartFrame;
     private int lapZoomedEndFrame;
     private String lapTimeString;
+    private double maxDistance;
+
 
     public Lap(Object lapNum,
             Object lapValidity,
@@ -67,6 +69,8 @@ public class Lap {
         double lapTimeSeconds = (double) (lapTime%60);
 
         lapTimeString = String.format("%s:%.3f", lapTimeMinutes, lapTimeSeconds);
+
+        maxDistance = (float) ibtInterface.getVariableValueAtFrame((int) lapEndFrame, ibtInterface.getIBTVariablesHashMap().get("LapDist"));
 
     }
 
@@ -110,8 +114,8 @@ public class Lap {
 
     public void setLapZoomedStartFrame(int i) {
 
-        if (lapZoomedStartFrame + i >= lapStartFrame) {
-            lapZoomedStartFrame += i;        
+        if (i >= lapStartFrame) {
+            lapZoomedStartFrame = i;        
         } else {
             lapZoomedStartFrame = lapStartFrame;
         }
@@ -120,8 +124,8 @@ public class Lap {
 
     public void setLapZoomedEndFrame(int i) {
         
-        if (lapZoomedEndFrame + i <= lapEndFrame) {
-            lapZoomedEndFrame += i;        
+        if (i <= lapEndFrame) {
+            lapZoomedEndFrame = i;        
         } else {
             lapZoomedEndFrame = lapEndFrame;
         }
@@ -150,6 +154,10 @@ public class Lap {
 
     public boolean isReferenceLap() {
         return false;
+    }
+
+    public double getMaxDistance() {
+        return maxDistance;
     }
 
 }

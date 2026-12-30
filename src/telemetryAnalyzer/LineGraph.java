@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import Main.MainSource;
 import javax.swing.Timer;
 import java.awt.*;
-import java.awt.event.KeyEvent;
 import java.awt.event.MouseWheelEvent;
 
 import telemetryParser.IBTInterface;
@@ -72,15 +71,6 @@ public class LineGraph extends AnalysisGraphPanel {
         cy = p.y - scrY;
 
         pointer();
-
-        KeyboardFocusManager.getCurrentKeyboardFocusManager().addKeyEventDispatcher(new KeyEventDispatcher() {
-            @Override
-            public boolean dispatchKeyEvent(KeyEvent e) {
-                controlPressed = e.isControlDown();
-                shiftPressed = e.isShiftDown();
-                return false;
-            }
-        });
 
     }
 
@@ -164,13 +154,10 @@ public class LineGraph extends AnalysisGraphPanel {
 
     protected void addLabelsXAxis() {
 
-        double splitLabelsNum = ((minXcoord + sizeXcoord) / splitsAmountX);
+        double splitLabelsNum = ((sizeXcoord) / splitsAmountX);
 
-        g2D.drawString(String.format("%.2f %s", minXcoord, "m"),
-                (int) Math.round(xPadding), mainPanelHeight + yPadding / 2);
-
-        for (int i = 1; i < splitsAmountX; i++) {
-            g2D.drawString(String.format("%.2f %s", splitLabelsNum * i, "m"),
+        for (int i = 0; i < splitsAmountX; i++) {
+            g2D.drawString(String.format("%.2f %s", minXcoord + splitLabelsNum * i, "m"),
                     (int) Math.round(xPadding + splitOffsetX * (i)), mainPanelHeight + yPadding / 2);
         }
 
@@ -214,7 +201,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
         if (variable.getName().equals("Speed")) {
             multiplier = 3.6;
-        } 
+        }
 
         if ((cx > 0 && cx < mainPanel.getWidth())
                 && (cy > mainPanel.getY() && cy < mainPanel.getHeight())) {
@@ -313,6 +300,44 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
+    protected int findFrameAtX(Lap lap, double distance) {
+
+        IBTInterface ibtLapVar = lap.getIbtInterface();
+        IBTVariable lapDistVar = ibtLapVar.getIBTVariablesHashMap().get("LapDist");
+
+        int left = lap.getLapStartFrame();
+        int right = lap.getLapEndFrame();
+
+        if (distance > lap.getMaxDistance()) {
+            return right;
+        }
+
+        if (distance < 0) {
+            return left;
+        }
+
+        while (left <= right) {
+
+            int mid = (left + right) / 2;
+
+            double frameDistanceOne = (float) lap.getIbtInterface().getVariableValueAtFrame(mid, lapDistVar);
+            double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(mid + 1, lapDistVar);
+
+            if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
+                pointerFrame = mid;
+                return pointerFrame;
+            } else if (frameDistanceOne < distance) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+
+        }
+
+        return 0;
+
+    }
+
     protected void zoomFunction(MouseWheelEvent e) {
 
         int notches = e.getWheelRotation();
@@ -327,11 +352,11 @@ public class LineGraph extends AnalysisGraphPanel {
         int multiplier = 1;
         int multiplierTwo = 1;
 
-        if (controlPressed == true) {
+        if (e.isControlDown()) {
             multiplier = 100;
         }
 
-        if (shiftPressed == true) {
+        if (e.isShiftDown()) {
             multiplierTwo = 10;
         }
 
@@ -339,20 +364,69 @@ public class LineGraph extends AnalysisGraphPanel {
 
             double altXPercent = 1 - xPercent;
 
-            int startFrameChange = (int) Math.round(multiplierTwo * multiplier * 6 * xPercent);
-            int endFrameChange = (int) Math.round(multiplierTwo * multiplier * 6 * altXPercent);
+            int startDistanceChange = (int) Math.round(multiplierTwo * multiplier * 6 * xPercent);
+            int endDistanceChange = (int) Math.round(multiplierTwo * multiplier * 6 * altXPercent);
 
             if (notches < 0) {
 
                 for (Lap lap : laps) {
+
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedStartFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+
+                    System.out.println("distances");
+
+                    System.out.println(startDistance);
+                    System.out.println(endDistance);
+
+                    System.out.println("changes");
+
+                    System.out.println(startDistanceChange);
+                    System.out.println(endDistanceChange);
+
+                    double newStartDistance = startDistance + startDistanceChange;
+                    double newEndDistance = endDistance - endDistanceChange;
+
+                    int startFrameChange = findFrameAtX(lap, newStartDistance);
+                    int endFrameChange = findFrameAtX(lap, newEndDistance);
+
+                    System.out.println("frames");
+
+                    System.out.println(startFrameChange);
+                    System.out.println(endFrameChange);
+
+                    System.out.println(" ");
+
                     lap.setLapZoomedStartFrame(startFrameChange);
-                    lap.setLapZoomedEndFrame(-1 * endFrameChange);
+                    lap.setLapZoomedEndFrame(endFrameChange);
                 }
 
             } else if (notches > 0) {
 
                 for (Lap lap : laps) {
-                    lap.setLapZoomedStartFrame(-1 * startFrameChange);
+
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedStartFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+
+                    System.out.println("distances");
+
+                    System.out.println(startDistance);
+                    System.out.println(endDistance);
+
+                    double newStartDistance = startDistance - startDistanceChange;
+                    double newEndDistance = endDistance + endDistanceChange;
+
+                    int startFrameChange = findFrameAtX(lap, newStartDistance);
+                    int endFrameChange = findFrameAtX(lap, newEndDistance);
+                    
+                    System.out.println("frames");
+
+                    System.out.println(startFrameChange);
+                    System.out.println(endFrameChange);
+
+                    System.out.println(" ");
+
+                    lap.setLapZoomedStartFrame(startFrameChange);
                     lap.setLapZoomedEndFrame(endFrameChange);
                 }
 
