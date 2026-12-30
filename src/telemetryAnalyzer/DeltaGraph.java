@@ -54,8 +54,13 @@ public class DeltaGraph extends LineGraph {
                 if (maxLapTime < lap.getLapTime()) {
                     maxLapTime = lap.getLapTime();
                     referenceLap = lap;
+                    MainSource.lapsContainer.setReferenceLap(referenceLap);
                 }
             }
+
+        }
+
+        for (Lap lap : laps) {
 
             for (int i = lap.getLapZoomedStartFrame(); i < lap.getLapZoomedEndFrame(); i++) {
 

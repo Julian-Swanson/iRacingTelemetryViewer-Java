@@ -45,7 +45,7 @@ public class LapsFrame extends JFrame {
                                     new JCheckBox(String.format(
                                             "Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s",
                                             currentLapSelected.getNum(),
-                                            currentLapSelected.getLapTime(), currentLapSelected.getValid(),
+                                            currentLapSelected.getLapTimeString(), currentLapSelected.getValid(),
                                             currentLapSelected.getLapStartFrame(),
                                             currentLapSelected.getLapEndFrame())) {
                                         {
@@ -61,6 +61,7 @@ public class LapsFrame extends JFrame {
                                                 } else {
                                                     MainSource.lapsContainer.removeLap(currentLapSelected);
                                                 }
+                                                MainSource.guiContainer.setRevisionCounter();
                                             });
                                         }
                                     });

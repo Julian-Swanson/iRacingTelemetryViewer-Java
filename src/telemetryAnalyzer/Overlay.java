@@ -1,5 +1,7 @@
 package telemetryAnalyzer;
 
+import java.awt.GridLayout;
+
 import javax.swing.JWindow;
 
 public class Overlay extends JWindow {
@@ -12,7 +14,9 @@ public class Overlay extends JWindow {
         this.setAlwaysOnTop(true);
         this.setFocusableWindowState(false);
 
+        this.setLayout(new GridLayout(0, 1));
 
+        this.setVisible(true);
 
     }
 

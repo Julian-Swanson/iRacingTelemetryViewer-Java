@@ -22,30 +22,25 @@ public class LineGraph extends AnalysisGraphPanel {
     protected double minXcoord;
     protected int pointerFrame;
 
-    protected Point p;
-    protected Point screenLocation;
-    protected double scrX;
-    protected double scrY;
-    protected double cx;
-    protected double cy;
-
     protected boolean controlPressed = false;
     protected boolean shiftPressed = false;
 
     LineGraph(IBTVariable variable) {
 
         this.variable = variable;
-        xPadding = 20;
+        xPadding = 70;
         yPadding = 20;
 
         mainPanel.addMouseWheelListener(e -> {
             zoomFunction(e);
         });
 
-        new Timer(10, this).start();
+        new Timer(1, this).start();
 
+        MainSource.guiContainer.setRevisionCounter();
     }
 
+    /*
     @Override
     public void paint(Graphics g) {
 
@@ -57,9 +52,15 @@ public class LineGraph extends AnalysisGraphPanel {
         mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight() - yPadding);
         yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
 
-        configureXAxisPanel();
-        configureYAxisPanel();
-        configureMainPanel();
+        if (MainSource.guiContainer.getNeedsRepainting()) {
+
+            configureXAxisPanel();
+            configureYAxisPanel();
+            configureMainPanel();
+
+            MainSource.guiContainer.setNeedsRepainting(false);
+
+        }
 
         p = MouseInfo.getPointerInfo().getLocation();
         screenLocation = mainPanel.getLocationOnScreen();
@@ -73,7 +74,8 @@ public class LineGraph extends AnalysisGraphPanel {
         pointer();
 
     }
-
+*/
+    @Override
     protected void configureMainPanel() {
 
         g2D.setColor(Color.BLACK);
@@ -165,8 +167,6 @@ public class LineGraph extends AnalysisGraphPanel {
 
     protected void addLabelsYAxis() {
 
-        xPadding = 70;
-
         double splitsLabelsNum = ((sizeYcoord) / splitsAmountY);
 
         double multiplier = 1;
@@ -193,6 +193,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
+    @Override
     protected void pointer() {
 
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
@@ -339,6 +340,8 @@ public class LineGraph extends AnalysisGraphPanel {
     }
 
     protected void zoomFunction(MouseWheelEvent e) {
+
+        MainSource.guiContainer.setRevisionCounter();
 
         int notches = e.getWheelRotation();
         int units = e.getUnitsToScroll();

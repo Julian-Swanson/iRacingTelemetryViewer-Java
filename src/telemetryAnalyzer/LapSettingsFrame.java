@@ -79,6 +79,8 @@ public class LapSettingsFrame extends JFrame {
         mainPanel.revalidate();
         mainPanel.repaint();
 
+        MainSource.guiContainer.setRevisionCounter();
+
     }
 
 }

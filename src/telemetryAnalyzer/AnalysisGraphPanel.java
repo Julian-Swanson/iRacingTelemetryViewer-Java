@@ -2,7 +2,12 @@ package telemetryAnalyzer;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+
 import javax.swing.Timer;
+
+import Main.MainSource;
+
 import java.awt.*;
 
 import javax.swing.BorderFactory;
@@ -28,16 +33,31 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     protected int mainPanelHeight;
 
+    protected Point p;
+
+    protected Point screenLocation;
+
+    protected double scrX;
+
+    protected double scrY;
+
+    protected double cx;
+
+    protected double cy;
+
+    protected BufferedImage panelImage;
+
+    protected int revisionCounter;
 
     AnalysisGraphPanel(int padding, IBTVariable variable) {
-        
+
         this.setSize(500, 500);
 
         new Timer(50, null);
-        
+
         this.xPadding = padding;
         this.yPadding = padding;
-    
+
         yAxisPanel = new JPanel();
         yAxisPanel.setBounds(0, 0, padding, this.getHeight());
 
@@ -55,6 +75,8 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         this.add(mainPanel);
 
         this.setVisible(true);
+
+        MainSource.guiContainer.setRevisionCounter();
 
     }
 
@@ -75,9 +97,53 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         mainPanelWidth = mainPanel.getWidth();
         mainPanelHeight = mainPanel.getHeight();
 
-        configureXAxisPanel();
-        configureYAxisPanel();
+        if (MainSource.guiContainer.getRevisionCounter() != revisionCounter || panelImage == null
+                || panelImage.getWidth() != getWidth()
+                || panelImage.getHeight() != getHeight()) {
 
+            panelImage = new BufferedImage(this.getWidth(), this.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            g2D = panelImage.createGraphics();
+
+            try {
+                configureXAxisPanel();
+                configureYAxisPanel();
+                configureMainPanel();
+            } finally {
+                g2D.dispose();
+            }
+
+            revisionCounter = MainSource.guiContainer.getRevisionCounter();
+
+        }
+
+        g.drawImage(panelImage, 0, 0, this);
+
+        p = MouseInfo.getPointerInfo().getLocation();
+        screenLocation = mainPanel.getLocationOnScreen();
+
+        scrX = screenLocation.getX();
+        scrY = screenLocation.getY();
+
+        cx = p.x - scrX;
+        cy = p.y - scrY;
+
+        g2D = (Graphics2D) g.create();
+        g2D.translate(mainPanel.getX(), mainPanel.getY());
+
+        pointer();
+
+        g2D.dispose();
+
+    }
+
+    protected void configureMainPanel() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'configureMainPanel'");
+    }
+
+    protected void pointer() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'pointer'");
     }
 
     protected void configureYAxisPanel() {
@@ -85,8 +151,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         splitsAmountY = 10;
         splitOffsetY = mainPanelHeight / splitsAmountY;
 
+        g2D.setColor(Color.BLACK);
+
         for (int i = 0; i < splitsAmountY; i++) {
-            g2D.drawLine(xPadding, (int) Math.round(mainPanelHeight - splitOffsetY * i), 0, (int) Math.round((mainPanelHeight - splitOffsetY * i)));
+            g2D.drawLine(xPadding, (int) Math.round(mainPanelHeight - splitOffsetY * i), 0,
+                    (int) Math.round((mainPanelHeight - splitOffsetY * i)));
         }
 
     }
@@ -96,8 +165,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         splitsAmountX = 10;
         splitOffsetX = mainPanelWidth / 10;
 
+        g2D.setColor(Color.BLACK);
+
         for (int i = 0; i < splitsAmountX; i++) {
-            g2D.drawLine((int) (xPadding + splitOffsetX * i), mainPanelHeight, (int) (xPadding + splitOffsetX * i), mainPanelHeight + yPadding);
+            g2D.drawLine((int) (xPadding + splitOffsetX * i), mainPanelHeight, (int) (xPadding + splitOffsetX * i),
+                    mainPanelHeight + yPadding);
         }
         /*
          * 
