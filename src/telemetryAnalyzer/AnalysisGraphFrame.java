@@ -1,6 +1,7 @@
 package telemetryAnalyzer;
 
 import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 
 import telemetryParser.IBTVariable;
 
@@ -15,6 +16,7 @@ public class AnalysisGraphFrame extends JFrame {
 
         this.setTitle(variable.getName());
         this.setSize(500,500);
+        this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         typeGraphSelected();
         
@@ -24,11 +26,7 @@ public class AnalysisGraphFrame extends JFrame {
 
     private void typeGraphSelected() {
 
-        System.out.println(variable.getName());
-
         if (variable.getName().equals("LapCurrentLapTime")) {
-
-            System.out.println("got here");
 
             DeltaGraph deltaGraph = new DeltaGraph(variable);
             this.add(deltaGraph);

@@ -22,6 +22,9 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected JPanel mainPanel;
     protected JPanel xAxisPanel;
     protected JPanel yAxisPanel;
+
+    private static final Timer timer = new Timer(1, null);
+
     protected int splitsAmountY;
     protected int splitsAmountX;
     protected double splitOffsetY;
@@ -53,8 +56,6 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         this.setSize(500, 500);
 
-        new Timer(50, null);
-
         this.xPadding = padding;
         this.yPadding = padding;
 
@@ -82,6 +83,32 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     AnalysisGraphPanel() {
         this(100, null);
+    }
+
+    @Override
+    public void addNotify() {
+
+        super.addNotify();
+
+        timer.addActionListener(this);
+
+        if (!timer.isRunning()) {
+            timer.start();
+        }
+
+    }
+
+    @Override
+    public void removeNotify() {
+        
+        timer.removeActionListener(this);
+
+        if (timer.getActionListeners().length == 0) {
+            timer.stop();
+        }
+
+        super.removeNotify();
+
     }
 
     public void paint(Graphics g) {

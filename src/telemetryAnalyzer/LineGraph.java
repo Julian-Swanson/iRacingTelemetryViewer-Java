@@ -3,7 +3,6 @@ package telemetryAnalyzer;
 import java.util.ArrayList;
 
 import Main.MainSource;
-import javax.swing.Timer;
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
 
@@ -35,46 +34,46 @@ public class LineGraph extends AnalysisGraphPanel {
             zoomFunction(e);
         });
 
-        new Timer(1, this).start();
-
         MainSource.guiContainer.setRevisionCounter();
     }
 
     /*
-    @Override
-    public void paint(Graphics g) {
-
-        super.paint(g);
-
-        g2D = (Graphics2D) g;
-
-        xAxisPanel.setBounds(xPadding, this.getHeight() - yPadding, this.getWidth() - xPadding, yPadding);
-        mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight() - yPadding);
-        yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
-
-        if (MainSource.guiContainer.getNeedsRepainting()) {
-
-            configureXAxisPanel();
-            configureYAxisPanel();
-            configureMainPanel();
-
-            MainSource.guiContainer.setNeedsRepainting(false);
-
-        }
-
-        p = MouseInfo.getPointerInfo().getLocation();
-        screenLocation = mainPanel.getLocationOnScreen();
-
-        scrX = screenLocation.getX();
-        scrY = screenLocation.getY();
-
-        cx = p.x - scrX;
-        cy = p.y - scrY;
-
-        pointer();
-
-    }
-*/
+     * @Override
+     * public void paint(Graphics g) {
+     * 
+     * super.paint(g);
+     * 
+     * g2D = (Graphics2D) g;
+     * 
+     * xAxisPanel.setBounds(xPadding, this.getHeight() - yPadding, this.getWidth() -
+     * xPadding, yPadding);
+     * mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight()
+     * - yPadding);
+     * yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
+     * 
+     * if (MainSource.guiContainer.getNeedsRepainting()) {
+     * 
+     * configureXAxisPanel();
+     * configureYAxisPanel();
+     * configureMainPanel();
+     * 
+     * MainSource.guiContainer.setNeedsRepainting(false);
+     * 
+     * }
+     * 
+     * p = MouseInfo.getPointerInfo().getLocation();
+     * screenLocation = mainPanel.getLocationOnScreen();
+     * 
+     * scrX = screenLocation.getX();
+     * scrY = screenLocation.getY();
+     * 
+     * cx = p.x - scrX;
+     * cy = p.y - scrY;
+     * 
+     * pointer();
+     * 
+     * }
+     */
     @Override
     protected void configureMainPanel() {
 
@@ -374,8 +373,11 @@ public class LineGraph extends AnalysisGraphPanel {
 
                 for (Lap lap : laps) {
 
-                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedStartFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
-                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedStartFrame(),
+                            lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
 
                     System.out.println("distances");
 
@@ -408,8 +410,11 @@ public class LineGraph extends AnalysisGraphPanel {
 
                 for (Lap lap : laps) {
 
-                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedStartFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
-                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedStartFrame(),
+                            lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
 
                     System.out.println("distances");
 
@@ -421,7 +426,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
                     int startFrameChange = findFrameAtX(lap, newStartDistance);
                     int endFrameChange = findFrameAtX(lap, newEndDistance);
-                    
+
                     System.out.println("frames");
 
                     System.out.println(startFrameChange);

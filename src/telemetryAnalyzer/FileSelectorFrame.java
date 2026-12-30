@@ -4,16 +4,13 @@ import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import telemetryParser.IBTContainer;
-import telemetryParser.IBTInterface;
 import Main.MainSource;
 
 import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
 
 public class FileSelectorFrame extends JFrame {
 
-    private static ArrayList<IBTInterface> ibtInterfacesList = new ArrayList<IBTInterface>();
     IBTContainer ibtContainer;
 
     public FileSelectorFrame() {
@@ -78,7 +75,6 @@ public class FileSelectorFrame extends JFrame {
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
-                ibtInterfacesList.add(new telemetryParser.IBTInterface(result));
                 fileValidityText.setText("valid");
                 filesChosen.setText("<html><body style='width: 100%'> Files Chosen: "
                         + MainSource.ibtContainer.getIBTFiles().toString());
