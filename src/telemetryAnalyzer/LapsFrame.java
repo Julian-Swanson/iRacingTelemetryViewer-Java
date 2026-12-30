@@ -13,12 +13,12 @@ public class LapsFrame extends JFrame {
 
     LapsFrame() {
 
-        this.setSize(700, 700);
+        this.setSize(300, 300);
         this.setTitle("Laps");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         JPanel mainPanel = new JPanel();
-        mainPanel.setSize(700, 700);
+        mainPanel.setSize(300, 300);
         mainPanel.setLayout(new GridLayout(0, 1));
 
         for (int i = 0; i < MainSource.ibtContainer.getIBTFiles().size(); i++) {

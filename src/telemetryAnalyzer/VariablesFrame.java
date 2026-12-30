@@ -12,12 +12,12 @@ public class VariablesFrame extends JFrame {
 
     public VariablesFrame() {
 
-        this.setSize(500, 500);
+        this.setSize(300, 600);
         this.setTitle("Variables");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         
         JPanel mainPanel = new JPanel();
-        mainPanel.setSize(500, 500);
+        mainPanel.setSize(300, 600);
         mainPanel.setLayout(new GridLayout(0, 1));
 
         if (MainSource.lapsContainer.getCommonVariables() != null) {

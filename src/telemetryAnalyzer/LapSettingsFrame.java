@@ -22,7 +22,7 @@ public class LapSettingsFrame extends JFrame {
 
         laps = MainSource.lapsContainer.getLaps();
 
-        this.setSize(700, 700);
+        this.setSize(300, 300);
         this.setTitle("Laps");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
