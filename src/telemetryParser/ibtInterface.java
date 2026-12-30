@@ -214,7 +214,7 @@ public class IBTInterface {
         } else if (typeIndex == floatTypeInt) {
             result = buffer.getFloat(position);
         } else if (typeIndex == longTypeInt) {
-            result = buffer.getLong(position);
+            result = buffer.getDouble(position);
         }
 
         return result;

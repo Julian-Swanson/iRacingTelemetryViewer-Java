@@ -212,7 +212,7 @@ public class DeltaGraph extends LineGraph {
         } else if (MainSource.pointerVariableInfo.getPointerPanel() != this
                 && MainSource.pointerVariableInfo.getPointerPanel() != null) {
 
-            LineGraph pointerPanel = MainSource.pointerVariableInfo.getPointerPanel();
+            AnalysisGraphPanel pointerPanel = MainSource.pointerVariableInfo.getPointerPanel();
 
             double altx = mainPanel.getWidth() * pointerPanel.getRelativeXPercent();
             double alty = mainPanel.getHeight() * pointerPanel.getRelativeYPercent();

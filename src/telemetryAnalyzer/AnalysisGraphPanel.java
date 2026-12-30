@@ -2,7 +2,9 @@ package telemetryAnalyzer;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseWheelEvent;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 import javax.swing.Timer;
 
@@ -13,7 +15,9 @@ import java.awt.*;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
+import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
+import telemetryParser.Lap;
 
 public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
@@ -51,6 +55,8 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected BufferedImage panelImage;
 
     protected int revisionCounter;
+
+    private int pointerFrame;
 
     AnalysisGraphPanel(int padding, IBTVariable variable) {
 
@@ -100,7 +106,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     @Override
     public void removeNotify() {
-        
+
         timer.removeActionListener(this);
 
         if (timer.getActionListeners().length == 0) {
@@ -135,6 +141,8 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
                 configureXAxisPanel();
                 configureYAxisPanel();
                 configureMainPanel();
+            } catch (UnsupportedOperationException e) {
+                configureMap(); 
             } finally {
                 g2D.dispose();
             }
@@ -161,6 +169,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         g2D.dispose();
 
+    }
+
+    protected void configureMap() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'configureMap'");
     }
 
     protected void configureMainPanel() {
@@ -224,6 +237,133 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
          * for a text to show what is the difference.
          * 
          */
+
+    }
+
+    protected int findFrameAtDistance(Lap lap, double distance) {
+
+        IBTInterface ibtLapVar = lap.getIbtInterface();
+        IBTVariable lapDistVar = ibtLapVar.getIBTVariablesHashMap().get("LapDist");
+
+        int left = lap.getLapStartFrame();
+        int right = lap.getLapEndFrame();
+
+        if (distance > lap.getMaxDistance()) {
+            return right;
+        }
+
+        if (distance < 0) {
+            return left;
+        }
+
+        while (left <= right) {
+
+            int mid = (left + right) / 2;
+
+            double frameDistanceOne = (float) lap.getIbtInterface().getVariableValueAtFrame(mid, lapDistVar);
+            double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(mid + 1, lapDistVar);
+
+            if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
+                pointerFrame = mid;
+                return pointerFrame;
+            } else if (frameDistanceOne < distance) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+
+        }
+
+        return 0;
+
+    }
+
+    protected double getRelativeXPercent() {
+
+        return cx / mainPanelWidth;
+
+    }
+
+    protected double getRelativeYPercent() {
+
+        return cy / mainPanelHeight;
+
+    }
+
+    protected void zoomFunction(MouseWheelEvent e) {
+
+        MainSource.guiContainer.setRevisionCounter();
+
+        int notches = e.getWheelRotation();
+        int units = e.getUnitsToScroll();
+
+        System.out.println(units);
+
+        double xPercent = getRelativeXPercent();
+
+        ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
+
+        int multiplier = 1;
+        int multiplierTwo = 1;
+
+        if (e.isControlDown()) {
+            multiplier = 100;
+        }
+
+        if (e.isShiftDown()) {
+            multiplierTwo = 10;
+        }
+
+        if (xPercent > 0 && xPercent < 1) {
+
+            double altXPercent = 1 - xPercent;
+
+            int startDistanceChange = (int) Math.round(multiplierTwo * multiplier * 6 * xPercent);
+            int endDistanceChange = (int) Math.round(multiplierTwo * multiplier * 6 * altXPercent);
+
+            if (notches < 0) {
+
+                for (Lap lap : laps) {
+
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedStartFrame(),
+                            lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+
+                    double newStartDistance = startDistance + startDistanceChange;
+                    double newEndDistance = endDistance - endDistanceChange;
+
+                    int startFrameChange = findFrameAtDistance(lap, newStartDistance);
+                    int endFrameChange = findFrameAtDistance(lap, newEndDistance);
+
+                    lap.setLapZoomedStartFrame(startFrameChange);
+                    lap.setLapZoomedEndFrame(endFrameChange);
+                }
+
+            } else if (notches > 0) {
+
+                for (Lap lap : laps) {
+
+                    double startDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedStartFrame(),
+                            lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+                    double endDistance = (float) lap.getIbtInterface().getVariableValueAtFrame(
+                            lap.getLapZoomedEndFrame(), lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist"));
+
+                    double newStartDistance = startDistance - startDistanceChange;
+                    double newEndDistance = endDistance + endDistanceChange;
+
+                    int startFrameChange = findFrameAtDistance(lap, newStartDistance);
+                    int endFrameChange = findFrameAtDistance(lap, newEndDistance);
+
+                    lap.setLapZoomedStartFrame(startFrameChange);
+                    lap.setLapZoomedEndFrame(endFrameChange);
+                }
+
+            }
+
+        }
 
     }
 

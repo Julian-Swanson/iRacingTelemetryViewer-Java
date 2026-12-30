@@ -1,23 +1,23 @@
 package Main;
 
 
-import telemetryAnalyzer.LineGraph;
+import telemetryAnalyzer.AnalysisGraphPanel;
 
 public class PointerVariableInfo {
 
-    LineGraph pointerPanel;
+    AnalysisGraphPanel pointerPanel;
 
     public PointerVariableInfo() {        
 
     }
 
-    public void setPointerPanel(LineGraph panel) {
+    public void setPointerPanel(AnalysisGraphPanel panel) {
 
         pointerPanel = panel;
 
     }
 
-    public LineGraph getPointerPanel() {
+    public AnalysisGraphPanel getPointerPanel() {
 
         return pointerPanel;
 

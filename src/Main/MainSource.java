@@ -17,7 +17,6 @@ public class MainSource {
         pointerVariableInfo = new PointerVariableInfo();
         guiContainer = new GUIContainer();
 
-
     }
 
 }

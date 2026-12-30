@@ -31,6 +31,11 @@ public class AnalysisGraphFrame extends JFrame {
             DeltaGraph deltaGraph = new DeltaGraph(variable);
             this.add(deltaGraph);
 
+        } else if (variable.getName().equals("Lon") || variable.getName().equals("Lat")) {
+
+            MapPanel mapPanel = new MapPanel();
+            this.add(mapPanel);
+
         } else {
             LineGraph lineGraphPanel = new LineGraph(variable);
             this.add(lineGraphPanel);
