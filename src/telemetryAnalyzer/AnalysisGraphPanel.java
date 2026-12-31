@@ -65,6 +65,9 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         this.xPadding = padding;
         this.yPadding = padding;
 
+        this.setBorder(BorderFactory.createLineBorder(
+                MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
+
         yAxisPanel = new JPanel();
         yAxisPanel.setBounds(0, 0, padding, this.getHeight());
 
@@ -74,7 +77,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         mainPanel = new JPanel();
         mainPanel.setBounds(padding, 0, this.getWidth() - padding, this.getHeight() - padding);
         mainPanel.setBorder(BorderFactory.createLineBorder(
-            MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
+                MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
 
         this.setLayout(null);
 
@@ -88,6 +91,10 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         yAxisPanel.setOpaque(false);
 
         this.setVisible(true);
+
+        mainPanel.addMouseWheelListener(e -> {
+            zoomFunction(e);
+        });
 
         MainSource.guiContainer.setRevisionCounter();
 
@@ -132,6 +139,12 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         xAxisPanel.setBounds(xPadding, this.getHeight() - yPadding, this.getWidth() - xPadding, yPadding);
         mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight() - yPadding);
         yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
+
+        this.setBorder(BorderFactory.createLineBorder(
+                MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
+
+        mainPanel.setBorder(BorderFactory.createLineBorder(
+                MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
 
         mainPanelWidth = mainPanel.getWidth();
         mainPanelHeight = mainPanel.getHeight();

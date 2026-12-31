@@ -1,8 +1,11 @@
 package telemetryAnalyzer;
 
+import java.awt.Color;
+
 import javax.swing.JFrame;
 import javax.swing.WindowConstants;
 
+import Main.MainSource;
 import telemetryParser.IBTVariable;
 
 public class AnalysisGraphFrame extends JFrame {
@@ -21,7 +24,7 @@ public class AnalysisGraphFrame extends JFrame {
 
         typeGraphSelected();
 
-        this.setVisible(true);
+        OverlayMode();
 
     }
 
@@ -41,6 +44,28 @@ public class AnalysisGraphFrame extends JFrame {
             LineGraph lineGraphPanel = new LineGraph(variable);
             this.add(lineGraphPanel);
         }
+
+    }
+
+    public void OverlayMode() {
+
+        this.dispose();
+
+        if (MainSource.guiContainer.getOverlayStatus()) {
+            this.setUndecorated(true);
+            this.setBackground(new Color(0, 0, 0, 128));  
+            this.setAlwaysOnTop(true);
+            this.setFocusableWindowState(false);
+            this.setResizable(false);
+        } else {
+            this.setBackground(Color.WHITE);  
+            this.setUndecorated(false);
+            this.setAlwaysOnTop(false);
+            this.setFocusableWindowState(true);
+            this.setResizable(true);  
+        }
+
+        this.setVisible(true);
 
     }
 

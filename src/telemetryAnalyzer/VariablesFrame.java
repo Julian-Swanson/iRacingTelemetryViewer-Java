@@ -32,11 +32,7 @@ public class VariablesFrame extends JFrame {
                         String.format("%s", variableList.get(variableIndex).getName())) {
                     {
                         addActionListener(e -> {
-                            if (MainSource.guiContainer.getOverlayStatus()) {
-                                new Overlay(variable);
-                            } else {
                                 new AnalysisGraphFrame(variable);
-                            }
                         });
                     }
                 });

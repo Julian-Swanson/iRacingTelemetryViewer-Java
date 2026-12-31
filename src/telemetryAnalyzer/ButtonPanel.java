@@ -1,5 +1,7 @@
 package telemetryAnalyzer;
 
+import java.awt.Window;
+
 import javax.swing.*;
 
 import Main.MainSource;
@@ -36,7 +38,16 @@ public class ButtonPanel extends JPanel {
     }
 
     private void overlaySettings() {
+
         MainSource.guiContainer.setOverlayStatus();
+        MainSource.guiContainer.setRevisionCounter();
+
+        for (Window window : Window.getWindows()) {
+            if (window instanceof AnalysisGraphFrame) {
+                ((AnalysisGraphFrame)window).OverlayMode();
+            }
+        }
+
     }
 
     private void selectLapSettings() {

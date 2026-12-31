@@ -61,10 +61,6 @@ public class MapPanel extends AnalysisGraphPanel {
 
         mainPanel.setBorder(null);
 
-        mainPanel.addMouseWheelListener(e -> {
-            zoomFunction(e);
-        });
-
         MainSource.guiContainer.setRevisionCounter();
 
     }
