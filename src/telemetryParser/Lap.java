@@ -68,8 +68,8 @@ public class Lap {
 
         lapTime = (double) ((int) lapEndFrame - (int) lapStartFrame + 1)/tickRate;
 
-        int lapTimeMinutes = (int) (lapTime/tickRate);
-        double lapTimeSeconds = (double) (lapTime%tickRate);
+        int lapTimeMinutes = (int) (lapTime/60);
+        double lapTimeSeconds = (double) (lapTime%60);
 
         lapTimeString = String.format("%d:%06.3f", lapTimeMinutes, lapTimeSeconds);
 
