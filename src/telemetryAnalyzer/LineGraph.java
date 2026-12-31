@@ -41,8 +41,12 @@ public class LineGraph extends AnalysisGraphPanel {
 
         if (MainSource.lapsContainer.getLaps().isEmpty()) {return;}
 
-        g2D.setColor(Color.BLACK);
-
+        if (MainSource.guiContainer.getOverlayStatus()) {
+            g2D.setColor(Color.WHITE);
+        } else {
+            g2D.setColor(Color.BLACK);
+        }
+        
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
 
         double rawYCoordOne;

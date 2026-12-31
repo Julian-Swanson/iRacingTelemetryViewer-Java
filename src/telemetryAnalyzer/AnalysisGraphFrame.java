@@ -16,10 +16,11 @@ public class AnalysisGraphFrame extends JFrame {
 
         this.setTitle(variable.getName());
         this.setSize(500,500);
+
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         typeGraphSelected();
-        
+
         this.setVisible(true);
 
     }

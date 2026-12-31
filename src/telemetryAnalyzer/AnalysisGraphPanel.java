@@ -73,13 +73,19 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         mainPanel = new JPanel();
         mainPanel.setBounds(padding, 0, this.getWidth() - padding, this.getHeight() - padding);
-        mainPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        mainPanel.setBorder(BorderFactory.createLineBorder(
+            MainSource.guiContainer.getOverlayStatus() ? Color.WHITE : Color.BLACK));
 
         this.setLayout(null);
 
         this.add(yAxisPanel);
         this.add(xAxisPanel);
         this.add(mainPanel);
+
+        this.setOpaque(false);
+        mainPanel.setOpaque(false);
+        xAxisPanel.setOpaque(false);
+        yAxisPanel.setOpaque(false);
 
         this.setVisible(true);
 
@@ -142,7 +148,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
                 configureYAxisPanel();
                 configureMainPanel();
             } catch (UnsupportedOperationException e) {
-                configureMap(); 
+                configureMap();
             } finally {
                 g2D.dispose();
             }
@@ -191,7 +197,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         splitsAmountY = 10;
         splitOffsetY = mainPanelHeight / splitsAmountY;
 
-        g2D.setColor(Color.BLACK);
+        if (MainSource.guiContainer.getOverlayStatus()) {
+            g2D.setColor(Color.WHITE);
+        } else {
+            g2D.setColor(Color.BLACK);
+        }
 
         for (int i = 0; i < splitsAmountY; i++) {
             g2D.drawLine(xPadding, (int) Math.round(mainPanelHeight - splitOffsetY * i), 0,
@@ -205,8 +215,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         splitsAmountX = 10;
         splitOffsetX = mainPanelWidth / 10;
 
-        g2D.setColor(Color.BLACK);
-
+        if (MainSource.guiContainer.getOverlayStatus()) {
+            g2D.setColor(Color.WHITE);
+        } else {
+            g2D.setColor(Color.BLACK);
+        }
         for (int i = 0; i < splitsAmountX; i++) {
             g2D.drawLine((int) (xPadding + splitOffsetX * i), mainPanelHeight, (int) (xPadding + splitOffsetX * i),
                     mainPanelHeight + yPadding);

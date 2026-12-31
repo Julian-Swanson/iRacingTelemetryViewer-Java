@@ -2,6 +2,8 @@ package telemetryAnalyzer;
 
 import javax.swing.*;
 
+import Main.MainSource;
+
 public class ButtonPanel extends JPanel {
 
     public ButtonPanel() {
@@ -22,11 +24,19 @@ public class ButtonPanel extends JPanel {
         JButton lapSettings = new JButton("Lap Settings");
         lapSettings.addActionListener(e -> selectLapSettings());
 
+        JButton overlaySettings = new JButton("Overlay Settings");
+        overlaySettings.addActionListener(e -> overlaySettings());
+
         this.add(selectIBTFiles);
         this.add(selectLaps);
         this.add(selectVariables);
         this.add(lapSettings);
+        this.add(overlaySettings);
 
+    }
+
+    private void overlaySettings() {
+        MainSource.guiContainer.setOverlayStatus();
     }
 
     private void selectLapSettings() {

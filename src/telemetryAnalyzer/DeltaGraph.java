@@ -19,7 +19,12 @@ public class DeltaGraph extends LineGraph {
     @Override
     protected void configureMainPanel() {
 
-        g2D.setColor(Color.BLACK);
+
+        if (MainSource.guiContainer.getOverlayStatus()) {
+            g2D.setColor(Color.WHITE);
+        } else {
+            g2D.setColor(Color.BLACK);
+        }
 
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
 
@@ -77,7 +82,7 @@ public class DeltaGraph extends LineGraph {
 
                 sizeXcoord = maxXcoord - minXcoord;
 
-                rawYCoordOne = (i - lap.getLapStartFrame()) / lap.getTickRate();
+                rawYCoordOne = (i - lap.getLapStartFrame()) / (double) lap.getTickRate();
                 referenceLapYAtRawXOne = findYSort(rawXCoordOne, referenceLap);
 
                 deltaYOne = rawYCoordOne - referenceLapYAtRawXOne;
@@ -107,8 +112,8 @@ public class DeltaGraph extends LineGraph {
 
             for (int i = lap.getLapZoomedStartFrame(); i < lap.getLapZoomedEndFrame(); i++) {
 
-                rawYCoordOne = (i - lap.getLapStartFrame()) / lap.getTickRate();
-                rawYCoordTwo = (i + 1 - lap.getLapStartFrame()) / lap.getTickRate();
+                rawYCoordOne = (i - lap.getLapStartFrame()) / (double) lap.getTickRate();
+                rawYCoordTwo = (i + 1 - lap.getLapStartFrame()) / (double) lap.getTickRate();
 
                 rawXCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar));
                 rawXCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, lapDistVar));
@@ -147,9 +152,9 @@ public class DeltaGraph extends LineGraph {
         int right = lap.getLapZoomedEndFrame();
 
         if (distance >= lap.getIbtInterface().getVariableValueAtFrame(right, lapDistVar).doubleValue()) {
-            return (lap.getLapZoomedEndFrame() - lap.getLapStartFrame()) / lap.getTickRate();
+            return (lap.getLapZoomedEndFrame() - lap.getLapStartFrame()) / (double) lap.getTickRate();
         } else if (distance <= lap.getIbtInterface().getVariableValueAtFrame(left, lapDistVar).doubleValue()) {
-            return (lap.getLapZoomedStartFrame() - lap.getLapStartFrame()) / lap.getTickRate();
+            return (lap.getLapZoomedStartFrame() - lap.getLapStartFrame()) / (double) lap.getTickRate();
         }
 
         right--;
@@ -165,7 +170,7 @@ public class DeltaGraph extends LineGraph {
                 double fraction = (distance - frameDistanceOne)
                         / (frameDistanceTwo - frameDistanceOne);
 
-                return (mid + fraction - lap.getLapStartFrame()) / lap.getTickRate();
+                return (mid + fraction - lap.getLapStartFrame()) / (double) lap.getTickRate();
             } else if (frameDistanceOne < distance) {
                 left = mid + 1;
             } else {

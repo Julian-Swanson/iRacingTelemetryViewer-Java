@@ -15,7 +15,7 @@ public class VariablesFrame extends JFrame {
         this.setSize(300, 600);
         this.setTitle("Variables");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        
+
         JPanel mainPanel = new JPanel();
         mainPanel.setSize(300, 600);
         mainPanel.setLayout(new GridLayout(0, 1));
@@ -32,7 +32,11 @@ public class VariablesFrame extends JFrame {
                         String.format("%s", variableList.get(variableIndex).getName())) {
                     {
                         addActionListener(e -> {
-                            new AnalysisGraphFrame(variable);
+                            if (MainSource.guiContainer.getOverlayStatus()) {
+                                new Overlay(variable);
+                            } else {
+                                new AnalysisGraphFrame(variable);
+                            }
                         });
                     }
                 });
