@@ -71,7 +71,7 @@ public class Lap {
         int lapTimeMinutes = (int) (lapTime/tickRate);
         double lapTimeSeconds = (double) (lapTime%tickRate);
 
-        lapTimeString = String.format("%s:%.3f", lapTimeMinutes, lapTimeSeconds);
+        lapTimeString = String.format("%d:%06.3f", lapTimeMinutes, lapTimeSeconds);
 
         maxDistance = (float) ibtInterface.getVariableValueAtFrame((int) lapEndFrame, ibtInterface.getIBTVariablesHashMap().get("LapDist"));
 
