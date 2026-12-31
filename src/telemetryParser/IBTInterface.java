@@ -138,6 +138,10 @@ public class IBTInterface {
         return (String) decodeBytes(sessionInfoLength, sessionInfoOffset);
     }
 
+    public int getTickRate() {
+        return tickRate;
+    }
+
     public Object decodeBytes(int infoTypeByteSize, int relativeOffSetVar) {
 
         if (infoTypeByteSize == 4) {
@@ -194,7 +198,7 @@ public class IBTInterface {
 
     }
 
-    public Object getVariableValueAtFrame(int frame, IBTVariable variable) {
+    public Number getVariableValueAtFrame(int frame, IBTVariable variable) {
 
         // Needs a way to understand whether to get a float, int, string or whatever
         // else
@@ -205,7 +209,7 @@ public class IBTInterface {
 
         int position = dataStart + (frame * frameSize) + variable.getOffsetFrame();
 
-        Object result = null;
+        Number result = null;
 
         if (typeIndex == boolTypeInt) {
             result = buffer.get(position);
@@ -255,7 +259,7 @@ public class IBTInterface {
 
         IBTVariable lapVar = ibtVariableHashMap.get("Lap");
         IBTVariable offTrackVar = ibtVariableHashMap.get("PlayerIncidents");
-        int count = (int) getVariableValueAtFrame(1, lapVar);
+        int count = (int) getVariableValueAtFrame(0, lapVar);
         int incidentCount = (int) (getVariableValueAtFrame(1, offTrackVar));
         boolean valid = true;
         int currentLapStartFrame = 0;
@@ -263,12 +267,12 @@ public class IBTInterface {
         for (int i = 0; i < numFrames; i++) {
             
             if (incidentCount < (int) getVariableValueAtFrame(i, offTrackVar)) {
-                ++incidentCount;
+                incidentCount = (int) getVariableValueAtFrame(i, offTrackVar);
                 valid = false;
             }
 
             if (i+1 == numFrames) {
-                addLapToLapString(currentLapStartFrame, i-1, valid);
+                addLapToLapString(currentLapStartFrame, i, valid);
             }
 
             int currentLap = (int) getVariableValueAtFrame(i, lapVar);

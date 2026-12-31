@@ -10,6 +10,7 @@ import java.io.File;
 public class LapsFrame extends JFrame {
 
     private File file = null;
+    JPanel mainPanel;
 
     LapsFrame() {
 
@@ -17,16 +18,40 @@ public class LapsFrame extends JFrame {
         this.setTitle("Laps");
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-        JPanel mainPanel = new JPanel();
+        mainPanel = new JPanel();
         mainPanel.setSize(300, 300);
         mainPanel.setLayout(new GridLayout(0, 1));
+
+        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(20);
+
+        createButtons();
+
+        this.add(scrollPane);
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
+
+    }
+
+    private void createButtons() {
 
         for (int i = 0; i < MainSource.ibtContainer.getIBTFiles().size(); i++) {
             int fileNumber = i;
 
-            mainPanel.add(new JButton(String.format("%s", MainSource.ibtContainer.getIBTFile(i).getPath())) {
+            mainPanel.add(new JCheckBox(String.format("%s", MainSource.ibtContainer.getIBTFile(i).getPath())) {
                 {
+                    this.setSize(mainPanel.getWidth(), 40);
+
                     addActionListener(e -> {
+
+                        if (!this.isSelected()) {
+                            mainPanel.removeAll();
+                            createButtons();
+                            mainPanel.revalidate();
+                            mainPanel.repaint();
+                            return;
+                        }
 
                         mainPanel.updateUI();
 
@@ -70,14 +95,6 @@ public class LapsFrame extends JFrame {
                 }
             });
         }
-
-        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
-                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.getVerticalScrollBar().setUnitIncrement(20);
-
-        this.add(scrollPane);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
 
     }
 

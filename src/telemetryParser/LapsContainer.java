@@ -48,6 +48,8 @@ public class LapsContainer {
 
     private void findCommonVariables() {
 
+        commonVariables.clear();
+
         if (lapsArray.isEmpty()) {
             return;
         }

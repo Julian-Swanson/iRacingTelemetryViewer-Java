@@ -39,10 +39,11 @@ public class LineGraph extends AnalysisGraphPanel {
     @Override
     protected void configureMainPanel() {
 
+        if (MainSource.lapsContainer.getLaps().isEmpty()) {return;}
+
         g2D.setColor(Color.BLACK);
 
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
-        IBTVariable lapDistVar = laps.get(0).getIbtInterface().getIBTVariablesHashMap().get("LapDist");
 
         double rawYCoordOne;
         double rawYCoordTwo;
@@ -56,10 +57,13 @@ public class LineGraph extends AnalysisGraphPanel {
         maxXcoord = Double.NEGATIVE_INFINITY;
 
         for (Lap lap : laps) {
+            
+            IBTVariable lapDistVar = lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist");
+            
             for (int i = lap.getLapZoomedStartFrame(); i < lap.getLapZoomedEndFrame(); i++) {
-
-                rawXCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar));
-                rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
+                
+                rawXCoordOne = (lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar)).doubleValue();
+                rawYCoordOne = (lap.getIbtInterface().getVariableValueAtFrame(i, variable)).doubleValue();
 
                 if (rawXCoordOne > maxXcoord) {
                     maxXcoord = rawXCoordOne;
@@ -90,13 +94,15 @@ public class LineGraph extends AnalysisGraphPanel {
         g2D.translate(mainPanel.getX(), mainPanel.getY());
 
         for (Lap lap : laps) {
+            
+            IBTVariable lapDistVar = lap.getIbtInterface().getIBTVariablesHashMap().get("LapDist");
 
             for (int i = lap.getLapZoomedStartFrame(); i < lap.getLapZoomedEndFrame(); i++) {
 
-                rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
-                rawXCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar));
-                rawYCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable));
-                rawXCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, lapDistVar));
+                rawYCoordOne =  (lap.getIbtInterface().getVariableValueAtFrame(i, variable)).doubleValue();
+                rawXCoordOne = (lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar)).doubleValue();
+                rawYCoordTwo = (lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable)).doubleValue();
+                rawXCoordTwo = (lap.getIbtInterface().getVariableValueAtFrame(i + 1, lapDistVar)).doubleValue();
 
                 double framePointOne = (rawXCoordOne - minXcoord) / sizeXcoord * mainWidth;
                 double framePointTwo = (rawXCoordTwo - minXcoord) / sizeXcoord * mainWidth;
@@ -226,12 +232,12 @@ public class LineGraph extends AnalysisGraphPanel {
 
             int mid = (left + right) / 2;
 
-            double frameDistanceOne = (float) lap.getIbtInterface().getVariableValueAtFrame(mid, lapDistVar);
-            double frameDistanceTwo = (float) lap.getIbtInterface().getVariableValueAtFrame(mid + 1, lapDistVar);
+            double frameDistanceOne = lap.getIbtInterface().getVariableValueAtFrame(mid, lapDistVar).doubleValue();
+            double frameDistanceTwo = lap.getIbtInterface().getVariableValueAtFrame(mid + 1, lapDistVar).doubleValue();
 
             if (frameDistanceOne <= distance && distance < frameDistanceTwo) {
                 pointerFrame = mid;
-                return (float) ibtLapVar.getVariableValueAtFrame(mid, variable);
+                return ibtLapVar.getVariableValueAtFrame(mid, variable).doubleValue();
             } else if (frameDistanceOne < distance) {
                 left = mid + 1;
             } else {

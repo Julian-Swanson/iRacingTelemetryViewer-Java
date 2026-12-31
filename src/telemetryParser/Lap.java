@@ -32,6 +32,7 @@ public class Lap {
     private int lapZoomedEndFrame;
     private String lapTimeString;
     private double maxDistance;
+    private int tickRate;
 
 
     public Lap(Object lapNum,
@@ -62,11 +63,13 @@ public class Lap {
         this.lapZoomedEndFrame = (int) lapEndFrame;
 
         this.ibtInterface = ibtInterface;
+    
+        this.tickRate = ibtInterface.getTickRate();
 
-        lapTime = (double) ((int) lapEndFrame - (int) lapStartFrame + 1)/60;
+        lapTime = (double) ((int) lapEndFrame - (int) lapStartFrame + 1)/tickRate;
 
-        int lapTimeMinutes = (int) (lapTime/60);
-        double lapTimeSeconds = (double) (lapTime%60);
+        int lapTimeMinutes = (int) (lapTime/tickRate);
+        double lapTimeSeconds = (double) (lapTime%tickRate);
 
         lapTimeString = String.format("%s:%.3f", lapTimeMinutes, lapTimeSeconds);
 
@@ -133,7 +136,7 @@ public class Lap {
     }
 
     public int getTotalFrames() {
-        return (int) lapEndFrame - (int) lapStartFrame;
+        return (int) lapEndFrame - (int) lapStartFrame + 1;
     }
 
     public IBTInterface getIbtInterface() {
@@ -158,6 +161,10 @@ public class Lap {
 
     public double getMaxDistance() {
         return maxDistance;
+    }
+
+    public int getTickRate() {
+        return tickRate;
     }
 
 }
